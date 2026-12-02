@@ -33,6 +33,13 @@ def main() -> None:
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8") as f:
         f.write(line + "\n")
+    # Read it back: the file the judge gates must hold exactly this line.
+    with open(path, "r", encoding="utf-8") as f:
+        written = f.read().strip()
+    if written != line:
+        raise SystemExit("entry.txt does not hold the entry line")
+    if not 1 <= len(written) <= MAX_CHARS:
+        raise SystemExit("entry.txt holds %d characters" % len(written))
 
 
 if __name__ == "__main__":
